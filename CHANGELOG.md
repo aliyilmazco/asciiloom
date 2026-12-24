@@ -4,6 +4,16 @@ All notable changes to AsciiLoom are recorded here.
 
 ## [Unreleased]
 
+### Added
+
+- README translations in 17 languages under `docs/i18n/`.
+- Guides for the command line, the browser studio, the conversion pipeline, and development under `docs/`.
+- `npm run readme:images`, which builds the README hero and style cards from `docs/images/planet.svg` with the compiled CLI.
+
+### Changed
+
+- Redesigned the README around the product: theme-aware artwork, a quick start, and a style gallery. The architecture, validation, CI, and deployment details moved to the guides.
+
 ## [1.0.1] - 2026-12-24
 
 ### Added

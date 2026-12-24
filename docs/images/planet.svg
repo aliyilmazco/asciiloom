@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="448" viewBox="0 0 1120 448" role="img" aria-labelledby="planet-title">
+  <title id="planet-title">Ringed planet with a small moon</title>
+  <defs>
+    <radialGradient id="body" gradientUnits="userSpaceOnUse" cx="446" cy="130" r="357">
+      <stop offset="0" stop-color="#fff2a8"/>
+      <stop offset=".3" stop-color="#e8c64f"/>
+      <stop offset=".62" stop-color="#8a6c1c"/>
+      <stop offset="1" stop-color="#1c1604"/>
+    </radialGradient>
+    <radialGradient id="moon" cx=".35" cy=".32" r=".8">
+      <stop offset="0" stop-color="#d9c680"/>
+      <stop offset="1" stop-color="#2a2208"/>
+    </radialGradient>
+    <clipPath id="disc"><circle cx="530" cy="222" r="204"/></clipPath>
+  </defs>
+  <g transform="rotate(-15 530 222)">
+    <path fill="#a68a3a" fill-rule="evenodd" d="M186 222a344 86 0 1 0 688 0a344 86 0 1 0 -688 0ZM238 222a292 73 0 1 0 584 0a292 73 0 1 0 -584 0Z"/><path fill="#4a3b10" fill-rule="evenodd" d="M95 222a435 108.75 0 1 0 870 0a435 108.75 0 1 0 -870 0ZM173 222a357 89.25 0 1 0 714 0a357 89.25 0 1 0 -714 0Z"/><path fill="#8a7230" fill-rule="evenodd" d="M41 222a489 122.25 0 1 0 978 0a489 122.25 0 1 0 -978 0ZM75 222a455 113.75 0 1 0 910 0a455 113.75 0 1 0 -910 0Z"/>
+    <g clip-path="url(#disc)">
+      <circle cx="530" cy="222" r="204" fill="url(#body)"/>
+      <g fill="none" stroke="#4a390b"><path stroke-width="20" stroke-opacity="0.16" d="M326 94Q530 140 734 94"/><path stroke-width="26" stroke-opacity="0.26" d="M326 138Q530 184 734 138"/><path stroke-width="22" stroke-opacity="0.14" d="M326 188Q530 234 734 188"/><path stroke-width="34" stroke-opacity="0.24" d="M326 238Q530 284 734 238"/><path stroke-width="24" stroke-opacity="0.16" d="M326 296Q530 342 734 296"/><path stroke-width="22" stroke-opacity="0.26" d="M326 344Q530 390 734 344"/></g>
+      <path fill="#120e03" fill-opacity=".55" d="M326 224Q530 372 734 224V256Q530 418 326 256Z"/>
+      <path fill="#a68a3a" d="M186 222A344 86.0 0 0 0 874 222H822A292 73.0 0 0 1 238 222Z"/><path fill="#4a3b10" d="M95 222A435 108.8 0 0 0 965 222H887A357 89.2 0 0 1 173 222Z"/><path fill="#8a7230" d="M41 222A489 122.2 0 0 0 1019 222H985A455 113.8 0 0 1 75 222Z"/>
+    </g>
+  </g>
+  <circle cx="1036" cy="388" r="44" fill="url(#moon)"/>
+</svg>

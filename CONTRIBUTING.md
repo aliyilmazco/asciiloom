@@ -43,6 +43,12 @@ The release gate includes dependency auditing, coverage, production builds, Chro
 - Do not include credentials, private keys, local absolute paths, or private registry URLs.
 - Run Prettier on changed Markdown, JSON, and source files; `npm run format:check` is the final formatting check.
 
+## README and translations
+
+`README.md` is the source text. Its translations live in `docs/i18n/README.<language>.md` and keep the same sections, code blocks, commands, and links. When you change `README.md`, update the translations you can and list the others in the pull request. Corrections from native speakers are welcome.
+
+The README artwork is generated: edit `docs/images/planet.svg` or `scripts/readme-images.mjs` and run `npm run readme:images`.
+
 ## Pull requests
 
 Describe the user-visible result, the files or boundaries changed, and the validation commands that passed. Call out any platform-specific limitation or manual browser check that was not available. Keep unrelated worktree changes out of the pull request.

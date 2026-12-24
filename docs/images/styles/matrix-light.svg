@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="279" viewBox="0 0 640 279" role="img" aria-labelledby="ascii-art-title">
+  <title id="ascii-art-title">matrix character style</title>
+  <rect width="100%" height="100%" rx="6" fill="#faf7e6"/>
+  <text xml:space="preserve" fill="#3a2f0a" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', 'Apple Symbols', 'Segoe UI Symbol', monospace" font-size="14" font-weight="400">
+    <tspan x="12" y="26.00" textLength="616.00" lengthAdjust="spacing">                                                                                        </tspan>
+    <tspan x="12" y="40.00" textLength="616.00" lengthAdjust="spacing">                                     11111111111                                        </tspan>
+    <tspan x="12" y="54.00" textLength="616.00" lengthAdjust="spacing">                                  1     11111111101      1111111111111 1111             </tspan>
+    <tspan x="12" y="68.00" textLength="616.00" lengthAdjust="spacing">                                1   1 1    111111100010000010000000000011  101          </tspan>
+    <tspan x="12" y="82.00" textLength="616.00" lengthAdjust="spacing">                                      111111111111000001  11111     0000001 101         </tspan>
+    <tspan x="12" y="96.00" textLength="616.00" lengthAdjust="spacing">                            1 11  11 1      111111111000       11111 00000  01          </tspan>
+    <tspan x="12" y="110.00" textLength="616.00" lengthAdjust="spacing">                          1          11111111111110010000       111 10001 11            </tspan>
+    <tspan x="12" y="124.00" textLength="616.00" lengthAdjust="spacing">                     1111011111111 11      1 111111110000     111110011 1               </tspan>
+    <tspan x="12" y="138.00" textLength="616.00" lengthAdjust="spacing">                 111001111            11111111111000000001  111100111                   </tspan>
+    <tspan x="12" y="152.00" textLength="616.00" lengthAdjust="spacing">              111001111   1111 11 11 11   11111110100001111100111                       </tspan>
+    <tspan x="12" y="166.00" textLength="616.00" lengthAdjust="spacing">         11 100011 11     1  1   1 11111111111110111111000111                           </tspan>
+    <tspan x="12" y="180.00" textLength="616.00" lengthAdjust="spacing">       11 10000 111       10111111111 1111111111100000001                               </tspan>
+    <tspan x="12" y="194.00" textLength="616.00" lengthAdjust="spacing">     10  00000  1111       10000011111111100000000100000                                </tspan>
+    <tspan x="12" y="208.00" textLength="616.00" lengthAdjust="spacing">     01  0000001 1 111111111111110000000000111110000001                                 </tspan>
+    <tspan x="12" y="222.00" textLength="616.00" lengthAdjust="spacing">     1111  111000000000000111100011111111100000000000                          11111    </tspan>
+    <tspan x="12" y="236.00" textLength="616.00" lengthAdjust="spacing">          111  1 11 1           1000000000000000001                           1111100   </tspan>
+    <tspan x="12" y="250.00" textLength="616.00" lengthAdjust="spacing">                                    11000000001                                01000    </tspan>
+    <tspan x="12" y="264.00" textLength="616.00" lengthAdjust="spacing">                                                                                        </tspan>
+  </text>
+</svg>
