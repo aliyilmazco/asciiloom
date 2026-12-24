@@ -4,9 +4,16 @@ All notable changes to AsciiLoom are recorded here.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-24
+
 ### Added
 
 - README screenshots of the browser studio and output-result gallery (`readme`, `shape`, `braille`, `structure`, CLI text, and SVG) under `docs/images/`.
+
+### Changed
+
+- The CLI now requires `sharp` 0.35.6 or later, which fixes memory leaks in animated-image extension and shrink-on-load and corrects the reported channel count for CMYK JPEG files.
+- Updated the development toolchain, including Vite, Vitest, Playwright, and Happy DOM 21, to clear every open `npm audit` advisory.
 
 ## [1.0.0] - 2026-10-03
 

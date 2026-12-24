@@ -29,3 +29,8 @@ updates:
         update-types:
           - minor
           - patch
+    ignore:
+      # Node types must match the oldest supported Node.js release (22.x).
+      - dependency-name: '@types/node'
+        update-types:
+          - version-update:semver-major
