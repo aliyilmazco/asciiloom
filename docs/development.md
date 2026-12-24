@@ -61,9 +61,9 @@ npm run release:check
 
 `npm run test:e2e` builds the production web app, installs the Playwright-managed Chromium build when it is missing, and smoke-tests that built app through `vite preview`. It verifies the strict-ASCII default, the logo/edge preset, real file upload, Fine Blocks, Braille, Structural Unicode, ASCII/Markdown/SVG output, exact clipboard/download contents, saved-preset v2 reload, a clean browser console, and 390-pixel mobile layout. The same test honors `BASE_PATH` for deployments under a subpath.
 
-`npm run release:check` adds a high-severity dependency audit, enforced global and browser-controller per-file coverage thresholds, production web and CLI builds, the complete Chromium workflow, compiled-CLI subprocess tests, and byte-for-byte regeneration of both legacy and new character-style goldens. It also creates the real npm tarball, derives and verifies the dynamic CLI-only JavaScript allowlist, installs that tarball into an empty consumer project, runs the packaged `asciiloom --help`, and confirms that the installed CLI reproduces every committed text, Markdown, and SVG example byte for byte. Pull-request CI installs Chromium's Linux system dependencies and runs this complete gate in addition to Node 22/24/26 checks; a macOS job runs the compiled CLI safety suite for version tags and manual runs. `npm run verify:examples` and `npm run verify:package` can also be run independently; the former rebuilds the CLI before comparing local outputs, while the latter expects `dist-cli` to have already been built.
+`npm run release:check` adds a high-severity dependency audit, enforced global and browser-controller per-file coverage thresholds, production web and CLI builds, the complete Chromium workflow, compiled-CLI subprocess tests, and byte-for-byte regeneration of both legacy and new character-style goldens. It also creates the real npm tarball, derives and verifies the dynamic CLI-only JavaScript allowlist, installs that tarball into an empty consumer project, runs the packaged `asciiloom --help`, and confirms that the installed CLI reproduces every committed text, Markdown, and SVG example byte for byte. Pull-request CI installs Chromium's Linux system dependencies and runs this complete gate in addition to Node 22/24/26 checks; the [release workflow](#releases) also runs the compiled CLI safety suite on macOS. `npm run verify:examples` and `npm run verify:package` can also be run independently; the former rebuilds the CLI before comparing local outputs, while the latter expects `dist-cli` to have already been built.
 
-`npm pack --dry-run --foreground-scripts` and `npm publish --dry-run --foreground-scripts` may be used as final package simulations. A publish dry run is verification only: it does not create a live npm release. Real publication remains a separate, explicitly authorized action.
+`npm pack --dry-run --foreground-scripts` and `npm publish --dry-run --foreground-scripts` may be used as final package simulations. A publish dry run is verification only: it does not create a live npm release. Real versions are published by the [release workflow](#releases).
 
 Tests cover:
 
@@ -91,11 +91,34 @@ Tests cover:
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on pull requests, pushes to `main`, `v*` tags, and manual dispatch. Pull requests and `main` pushes check Node 22/24/26, including the compiled CLI on every supported major, and the Chromium-backed complete release gate on Node 22. A single macOS job checks compiled CLI behavior only for `v*` tags and manual runs, because macOS runners bill at a much higher rate; Windows is not checked in CI. A newer push to the same branch or pull request cancels the in-progress run.
+`.github/workflows/ci.yml` runs on pull requests, pushes to `main`, and manual dispatch. Pull requests and `main` pushes check Node 22/24/26, including the compiled CLI on every supported major, and the Chromium-backed complete release gate on Node 22. macOS is checked only before a release, because its runners bill at a much higher rate; Windows is not checked in CI. A newer push to the same branch or pull request cancels the in-progress run.
 
 Workflow actions are pinned to reviewed immutable commits; `.github/dependabot.yml` checks weekly for action and npm updates and groups them into a few pull requests to limit CI runs.
 
 The web interface is deployed through Cloudflare Workers using the [settings below](#deploy-to-cloudflare-workers).
+
+## Releases
+
+`.github/workflows/release.yml` publishes a version when its tag is pushed:
+
+1. Set the version with `npm version <version> --no-git-tag-version`, move the `Unreleased` notes in `CHANGELOG.md` under that version, and merge to `main`.
+2. Once CI has passed on `main`, tag that commit and push the tag: `git tag v<version> && git push origin v<version>`.
+3. The workflow checks that the tag, `package.json`, and changelog agree, runs the complete release gate and the macOS suite, publishes the package to npm with provenance, and creates the GitHub release from the changelog entry.
+
+Run the workflow by hand on a branch (`gh workflow run release.yml`) to rehearse everything except publishing. Run it on an existing tag (`--ref v<version>`) to retry a release that failed before npm accepted it.
+
+No npm token is stored. npm accepts the package because it lists this workflow as a [trusted publisher](https://docs.npmjs.com/trusted-publishers), with these settings:
+
+| Field             | Value                                                                 |
+| ----------------- | --------------------------------------------------------------------- |
+| Publisher         | GitHub Actions                                                        |
+| Organization/user | `aliyilmazco`                                                         |
+| Repository        | `asciiloom`                                                           |
+| Workflow filename | `release.yml`                                                         |
+| Environment name  | `npm`                                                                 |
+| Allowed actions   | `npm publish` (a new entry allows only `npm stage publish` otherwise) |
+
+npm drops a new entry that has not published anything within two days, so add it right before the first tag.
 
 ## Examples and README images
 

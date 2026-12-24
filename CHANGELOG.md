@@ -4,8 +4,13 @@ All notable changes to AsciiLoom are recorded here.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-24
+
+This release refreshes the package page and the project documentation. The command line tool behaves the same as in 1.0.1.
+
 ### Added
 
+- A release workflow that publishes tagged versions to npm with Trusted Publishing and provenance, then creates the GitHub release.
 - README translations in 17 languages under `docs/i18n/`.
 - Guides for the command line, the browser studio, the conversion pipeline, and development under `docs/`.
 - `npm run readme:images`, which builds the README hero and style cards from `docs/images/planet.svg` with the compiled CLI.
