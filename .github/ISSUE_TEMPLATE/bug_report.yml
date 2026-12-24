@@ -1,0 +1,54 @@
+name: Bug report
+description: Something crashes, or the output is not what the documentation promises
+labels: [bug]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options:
+        - Command line
+        - Browser studio
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you run?
+      description: The full command, or the studio settings you changed
+      placeholder: npx asciiloom photo.png --style shape --width 88 --output photo.md
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Paste the error or the output as text. Put the output in a code block so its spacing survives.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: AsciiLoom version
+      description: The result of `npx asciiloom --version`; leave empty for the studio
+      placeholder: 1.0.1
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, plus the Node.js version or the browser
+      placeholder: macOS 15.4, Node.js 22.12
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: Source image
+      description: Attach a small image that shows the problem, if you are allowed to share it. Issues are public, so please do not attach private photos.

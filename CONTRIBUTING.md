@@ -45,7 +45,9 @@ The release gate includes dependency auditing, coverage, production builds, Chro
 
 ## README and translations
 
-`README.md` is the source text. Its translations live in `docs/i18n/README.<language>.md` and keep the same sections, code blocks, commands, and links. When you change `README.md`, update the translations you can and list the others in the pull request. Corrections from native speakers are welcome.
+`README.md` is the source text. Its translations live in `docs/i18n/README.<language>.md` and keep the same sections, code blocks, commands, and links. When you change `README.md`, update the translations you can and list the others in the pull request. Corrections from native speakers are welcome, as a pull request or through the translation issue form.
+
+`npm run check:docs` verifies links and anchors, and reports a translation whose code blocks, commands, headings, tables, or links no longer match `README.md`. It runs as part of `npm run check`.
 
 The README artwork is generated: edit `docs/images/planet.svg` or `scripts/readme-images.mjs` and run `npm run readme:images`.
 

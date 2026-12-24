@@ -9,6 +9,8 @@ All notable changes to AsciiLoom are recorded here.
 - README translations in 17 languages under `docs/i18n/`.
 - Guides for the command line, the browser studio, the conversion pipeline, and development under `docs/`.
 - `npm run readme:images`, which builds the README hero and style cards from `docs/images/planet.svg` with the compiled CLI.
+- `npm run check:docs`, which verifies documentation links and keeps every translation aligned with `README.md`.
+- Issue forms for bugs, ideas, and translation fixes, a pull request template, and a support guide.
 
 ### Changed
 

@@ -57,7 +57,7 @@ npm run test:e2e
 npm run release:check
 ```
 
-`npm run check` verifies the lockfile registry, runs strict TypeScript checks for browser, CLI, tests, and tooling, enforces Oxlint and Prettier, and runs the non-emitting unit/browser/CLI-runtime suite.
+`npm run check` verifies the lockfile registry, runs strict TypeScript checks for browser, CLI, tests, and tooling, enforces Oxlint and Prettier, checks documentation links and translations, and runs the non-emitting unit/browser/CLI-runtime suite.
 
 `npm run test:e2e` builds the production web app, installs the Playwright-managed Chromium build when it is missing, and smoke-tests that built app through `vite preview`. It verifies the strict-ASCII default, the logo/edge preset, real file upload, Fine Blocks, Braille, Structural Unicode, ASCII/Markdown/SVG output, exact clipboard/download contents, saved-preset v2 reload, a clean browser console, and 390-pixel mobile layout. The same test honors `BASE_PATH` for deployments under a subpath.
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security report
+    url: https://github.com/aliyilmazco/asciiloom/security/policy
+    about: How to report a vulnerability privately. Please do not open a public issue for it.
+  - name: Guides
+    url: https://github.com/aliyilmazco/asciiloom/tree/main/docs
+    about: Options, limits, styles, and how the conversion works.
